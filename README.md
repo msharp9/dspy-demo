@@ -51,10 +51,12 @@ Run one from the repo root, e.g. `uv run python src/main.py`. Saved programs are
 
 ### Setup Pre-Commit (Optional)
 
-All linting and testing is done in CI, however, if you want to run them locally, you can use prek (preferred) or pre-commit as documented below.
+All linting and testing is done in CI, however, if you want to run them locally, you can use prek (preferred) or pre-commit as documented below. Issues are tracked with [beads](https://beads.gascity.com).
 
 ```bash
-uvx prek install
+uvx prek install    # lint hooks, in .git/hooks
+bd bootstrap        # fresh clone: pull issues from the Dolt remote
+bd hooks install    # beads' section in the same hooks
 ```
 
 ### Running Tests
