@@ -49,7 +49,7 @@ Run one from the repo root, e.g. `uv run python src/main.py`. Saved programs are
 
 ## Contributing
 
-### Setup Pre-Commit (Optional)
+### Setup Git Hooks and Issues
 
 All linting and testing is done in CI, however, if you want to run them locally, you can use prek (preferred) or pre-commit as documented below. Issues are tracked with [beads](https://beads.gascity.com).
 
