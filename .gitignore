@@ -185,3 +185,7 @@ dspy_*/
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Never commit git hooks: anything merged here would run on every clone. Install them
+# into the untracked .git/hooks instead (see README).
+.beads/hooks/
