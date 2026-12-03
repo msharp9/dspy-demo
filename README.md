@@ -59,6 +59,8 @@ bd bootstrap        # fresh clone: pull issues from the Dolt remote
 bd hooks install    # beads' section in the same hooks
 ```
 
+Re-run `bd hooks install` after any `uvx prek install`: prek rewrites the hook and drops beads' section.
+
 ### Running Tests
 Run the test suite using `pytest`. This will also check that code coverage is at least 80%.
 ```bash
