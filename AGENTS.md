@@ -17,7 +17,7 @@ dspy-demo: A student-friendly introduction to DSPy: signatures, modules, optimiz
   short and succinct.
 - **Record decisions that are expensive to reverse as ADRs** in `docs/decisions/` with the `write-adr`
   skill from [msharp9/sharp-skills](https://github.com/msharp9/sharp-skills).
-- **Test coverage stays at 80% or above.** `uv run pytest` fails below it (`fail_under` in
+- **Test coverage stays at 95% or above.** `uv run pytest` fails below it (`fail_under` in
   `pyproject.toml`).
 - **Everything is linted and formatted.** The hooks in `prek.toml` are the source of
   truth: run `uvx prek run --all-files`; CI runs the same hooks, and also scans the whole git

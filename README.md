@@ -54,15 +54,15 @@ Run one from the repo root, e.g. `uv run python src/main.py`. Saved programs are
 All linting and testing is done in CI, however, if you want to run them locally, you can use prek as documented below; the hooks are in `prek.toml`. Issues are tracked with [beads](https://beads.gascity.com).
 
 ```bash
-uvx prek install    # lint hooks, in .git/hooks
-bd bootstrap        # fresh clone: pull issues from the Dolt remote
-bd hooks install    # beads' section in the same hooks
+uvx prek install --overwrite    # lint hooks, in .git/hooks
+bd bootstrap                    # fresh clone: pull issues from the Dolt remote
+bd hooks install                # beads' section in the same hooks
 ```
 
-Re-run `bd hooks install` after any `uvx prek install`: prek rewrites the hook and drops beads' section.
+Re-run `bd hooks install` after any `uvx prek install --overwrite`: prek rewrites the hook and drops beads' section.
 
 ### Running Tests
-Run the test suite using `pytest`. This will also check that code coverage is at least 80%.
+Run the test suite using `pytest`. This will also check that code coverage is at least 95%.
 ```bash
 uv run pytest
 ```

@@ -3,7 +3,7 @@ name = "dspy-demo"
 version = "0.1.0"
 description = "A student-friendly introduction to DSPy: signatures, modules, optimizers, and saving programs."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "datasets>=4",
     "dspy[optuna]>=3.4.1",
@@ -33,4 +33,4 @@ testpaths = [
 ]
 
 [tool.coverage.report]
-fail_under = 80
+fail_under = 95
