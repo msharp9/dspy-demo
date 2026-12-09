@@ -30,3 +30,41 @@ def test_main_runs_with_mocked_lm(fake_lm, capsys, monkeypatch):
 
 def test_divide():
     assert main.divide(9, 3) == 3
+
+
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self.payload
+
+
+def test_search_wikipedia_summarises_pages(monkeypatch):
+    requests = []
+    payload = {
+        "query": {
+            "pages": {
+                "1": {"title": "David Gregory", "extract": "Scottish physician."},
+                "2": {"title": "Kinnairdy Castle"},
+            }
+        }
+    }
+
+    def fake_get(url, params, headers, timeout):
+        requests.append((url, params))
+        return FakeResponse(payload)
+
+    monkeypatch.setattr(main.httpx, "get", fake_get)
+    results = main.search_wikipedia("David Gregory")
+    assert results == ["David Gregory: Scottish physician.", "Kinnairdy Castle: "]
+    assert requests[0][0] == "https://en.wikipedia.org/w/api.php"
+    assert requests[0][1]["gsrsearch"] == "David Gregory"
+
+
+def test_search_wikipedia_handles_no_results(monkeypatch):
+    monkeypatch.setattr(main.httpx, "get", lambda *args, **kwargs: FakeResponse({}))
+    assert main.search_wikipedia("nothing") == []

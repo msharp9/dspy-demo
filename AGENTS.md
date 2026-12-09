@@ -1,4 +1,40 @@
-# Agent Instructions
+# Agent instructions
+
+dspy-demo: A student-friendly introduction to DSPy: signatures, modules, optimizers, and saving programs.
+
+## Conventions
+
+- **Pin third-party code by commit SHA**, with the version in a trailing comment: GitHub Actions `uses:`
+  and prek `rev`. A tag can be moved to point at different code; a SHA can't. zizmor enforces
+  this for workflows. Dependabot updates the workflow pins; update hook revs with
+  `uvx prek autoupdate --freeze`.
+- **Work in a git worktree on its own branch** and open a PR for every change. Other sessions may share
+  this checkout. Put worktrees in `.worktrees/<branch>` inside this repo (it's gitignored), never beside
+  it or anywhere else.
+- **No comments in code.** Names and structure carry the meaning. A comment is only for something the
+  code can't say, such as a workaround for an upstream bug, and has to justify itself.
+- **Keep notes in beads, not docs.** Docs are for users:
+  short and succinct.
+- **Record decisions that are expensive to reverse as ADRs** in `docs/decisions/` with the `write-adr`
+  skill from [msharp9/sharp-skills](https://github.com/msharp9/sharp-skills).
+- **Test coverage stays at 95% or above.** `uv run pytest` fails below it (`fail_under` in
+  `pyproject.toml`).
+- **Everything is linted and formatted.** The hooks in `prek.toml` are the source of
+  truth: run `uvx prek run --all-files`; CI runs the same hooks, and also scans the whole git
+  history with gitleaks, since the commit hook only sees staged changes.
+- **Every PR gets an independent review** before merge, with the `review-pr` skill from
+  [msharp9/sharp-skills](https://github.com/msharp9/sharp-skills).
+
+## Commands
+
+```bash
+uv sync                  # install
+uv run pytest            # tests + coverage
+uv run ruff check        # lint
+uv run ruff format       # format
+```
+
+## Beads
 
 This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
 
@@ -13,7 +49,7 @@ This project uses **bd** (beads) for issue tracking. Run `bd prime` for full wor
 > source of truth; don't `bd import` during normal operation; don't
 > reach for third-party Dolt hosting before trying the default).
 
-## Quick Reference
+### Quick Reference
 
 ```bash
 bd ready              # Find available work
